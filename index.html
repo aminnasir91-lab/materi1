@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif: Kaidah Pencacahan (Fase F)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for beautiful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+        }
+        
+        /* Glassmorphism background for the main card */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* Safe 16:9 container on large screens, adaptable on small devices */
+        .presentation-container {
+            width: 100%;
+            max-width: 1280px;
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Webkit scrollbar customization */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.05);
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f59e0b;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d97706;
+        }
+
+        /* Smooth Tab Animations */
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .tab-content.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Interactive pulse effect */
+        .glow-btn:hover {
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen w-screen flex items-center justify-center p-2 md:p-6 text-slate-800 relative">
+
+    <!-- SPLASH SCREEN WITH CUSTOM BACKGROUND IMAGE -->
+    <div id="splash-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center transition-all duration-700 ease-in-out" style="background-image: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEifd99P-a291JReoE9goam0beQDUKqD1cZe2ry2kPk0P4YozmlFLpkSxQIJZNMP3i3uBjYox8Ru7p6IBYso0DLNxrgJVEGUijmFPkUcRDjuq8ZpD5koiIk7VRjsbBMyrvS2q0ZRQ6Aey9NM1OLk-894w-V63TisT71tr7pLW-cBwKxyD5I3EaPCjApMvO8/s1376/48732.png'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+        <!-- Semi-transparent Dark Overlay for High Text & Logo Legibility -->
+        <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-[1px]"></div>
+        
+        <div class="relative z-10 flex flex-col items-center justify-center space-y-8 transform transition-all duration-700 scale-100 opacity-100 px-4" id="splash-content">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiK6T5fffHhnI_L7euqGnnsVq0Ag6Bmo5npiugAI6YjSaUq-6V5hAatLq-IXF_E5FnqgN2JHWk4tv5DhunavcJ-YyUtptI8dBeF6OK3A3wlvbarfIU_4HT3oKDKm4MrJYZMhvCHDapsMbaah2zC-HJZhTsLgNnSGleY5YXIqwcJAZX-f4usD5lHKgDU9RA/s250/49584.png" alt="Logo Animasi" class="h-32 md:h-48 w-auto drop-shadow-[0_10px_15px_rgba(0,0,0,0.6)] animate-[bounce_3s_infinite]">
+            <div class="text-center">
+                <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-3 drop-shadow-lg">Media Pembelajaran Interaktif</h1>
+                <h2 class="text-2xl md:text-4xl font-black text-amber-400 drop-shadow-lg">Kaidah Pencacahan</h2>
+                <p class="text-indigo-200 mt-3 font-semibold text-sm md:text-base bg-indigo-950/70 inline-block px-5 py-1.5 rounded-full border border-indigo-700/50">Matematika Fase F - SMA/SMK</p>
+            </div>
+            <button onclick="startApp()" class="mt-8 bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-indigo-950 font-extrabold text-lg md:text-xl px-10 py-4 rounded-full shadow-[0_0_30px_rgba(245,158,11,0.5)] hover:shadow-[0_0_50px_rgba(245,158,11,0.9)] transition-all duration-300 transform hover:-translate-y-2 border-2 border-amber-300 flex items-center gap-3">
+                MULAI BELAJAR <i class="fa-solid fa-rocket animate-pulse"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN PRESENTATION BOX -->
+    <div class="presentation-container glass-panel rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-white/20">
+        
+        <!-- HEADER / NAVIGATION -->
+        <header class="bg-indigo-950 text-white flex flex-col shadow-lg z-10 border-b border-indigo-900">
+            <!-- Brand & Info Bar -->
+            <div class="px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiK6T5fffHhnI_L7euqGnnsVq0Ag6Bmo5npiugAI6YjSaUq-6V5hAatLq-IXF_E5FnqgN2JHWk4tv5DhunavcJ-YyUtptI8dBeF6OK3A3wlvbarfIU_4HT3oKDKm4MrJYZMhvCHDapsMbaah2zC-HJZhTsLgNnSGleY5YXIqwcJAZX-f4usD5lHKgDU9RA/s250/49584.png" alt="Logo" class="h-10 md:h-12 w-auto drop-shadow-md">
+                    <div>
+                        <h1 class="text-xl md:text-2xl font-extrabold tracking-tight">
+                            Kaidah Pencacahan: <span class="text-amber-400">Penjumlahan & Perkalian</span>
+                        </h1>
+                        <p class="text-xs text-indigo-200 mt-0.5">E-Learning Matematika Interaktif Kontekstual</p>
+                    </div>
+                </div>
+                <!-- Interactive Score Dashboard -->
+                <div class="flex items-center gap-4 bg-indigo-900/50 px-4 py-2 rounded-2xl border border-indigo-800">
+                    <div class="text-right">
+                        <span class="text-xs text-indigo-300 block">Indeks Pemahaman Soal:</span>
+                        <div class="flex items-center gap-2">
+                            <div class="w-24 bg-indigo-950 h-2.5 rounded-full overflow-hidden">
+                                <div id="overall-progress-bar" class="bg-emerald-400 h-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                            <span id="overall-progress-text" class="text-sm font-bold text-emerald-400">0%</span>
+                        </div>
+                    </div>
+                    <button onclick="resetProgress()" class="text-indigo-300 hover:text-amber-400 p-1.5 rounded-lg hover:bg-indigo-800/50 transition-all" title="Reset Pemahaman">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Tab Navigation Link -->
+            <nav class="flex overflow-x-auto snap-x border-t border-indigo-900/60 scrollbar-none bg-indigo-950/80">
+                <button onclick="switchTab(1)" id="tabBtn1" class="nav-btn flex-1 min-w-[120px] py-3.5 px-4 text-xs md:text-sm font-semibold tracking-wide border-b-4 border-transparent hover:bg-indigo-900 transition-all text-center snap-center">
+                    <i class="fa-solid fa-bullseye text-amber-400 mr-1.5"></i>1. Tujuan
+                </button>
+                <button onclick="switchTab(2)" id="tabBtn2" class="nav-btn flex-1 min-w-[120px] py-3.5 px-4 text-xs md:text-sm font-semibold tracking-wide border-b-4 border-transparent hover:bg-indigo-900 transition-all text-center snap-center">
+                    <i class="fa-solid fa-plus-circle text-amber-400 mr-1.5"></i>2. Materi (+)
+                </button>
+                <button onclick="switchTab(3)" id="tabBtn3" class="nav-btn flex-1 min-w-[120px] py-3.5 px-4 text-xs md:text-sm font-semibold tracking-wide border-b-4 border-transparent hover:bg-indigo-900 transition-all text-center snap-center">
+                    <i class="fa-solid fa-lightbulb text-amber-400 mr-1.5"></i>3. Contoh (+)
+                </button>
+                <button onclick="switchTab(4)" id="tabBtn4" class="nav-btn flex-1 min-w-[120px] py-3.5 px-4 text-xs md:text-sm font-semibold tracking-wide border-b-4 border-transparent hover:bg-indigo-900 transition-all text-center snap-center">
+                    <i class="fa-solid fa-square-check text-amber-400 mr-1.5"></i>4. Latihan (+)
+                </button>
+                <button onclick="switchTab(5)" id="tabBtn5" class="nav-btn flex-1 min-w-[120px] py-3.5 px-4 text-xs md:text-sm font-semibold tracking-wide border-b-4 border-transparent hover:bg-indigo-900 transition-all text-center snap-center">
+                    <i class="fa-solid fa-times-circle text-amber-400 mr-1.5"></i>5. Materi (×)
+                </button>
+                <button onclick="switchTab(6)" id="tabBtn6" class="nav-btn flex-1 min-w-[120px] py-3.5 px-4 text-xs md:text-sm font-semibold tracking-wide border-b-4 border-transparent hover:bg-indigo-900 transition-all text-center snap-center">
+                    <i class="fa-solid fa-lightbulb text-amber-400 mr-1.5"></i>6. Contoh (×)
+                </button>
+                <button onclick="switchTab(7)" id="tabBtn7" class="nav-btn flex-1 min-w-[120px] py-3.5 px-4 text-xs md:text-sm font-semibold tracking-wide border-b-4 border-transparent hover:bg-indigo-900 transition-all text-center snap-center">
+                    <i class="fa-solid fa-square-check text-amber-400 mr-1.5"></i>7. Latihan (×)
+                </button>
+                <button onclick="switchTab(8)" id="tabBtn8" class="nav-btn flex-1 min-w-[140px] py-3.5 px-4 text-xs md:text-sm font-bold tracking-wide border-b-4 border-transparent hover:bg-indigo-900 transition-all text-center snap-center text-amber-400">
+                    <i class="fa-solid fa-gamepad text-emerald-400 mr-1.5 animate-pulse"></i>8. Playground
+                </button>
+                <button onclick="switchTab(9)" id="tabBtn9" class="nav-btn flex-1 min-w-[120px] py-3.5 px-4 text-xs md:text-sm font-semibold tracking-wide border-b-4 border-transparent hover:bg-indigo-900 transition-all text-center snap-center">
+                    <i class="fa-solid fa-user-tie text-amber-400 mr-1.5"></i>9. Pengembang
+                </button>
+            </nav>
+        </header>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="flex-1 relative overflow-y-auto bg-slate-50/70 p-4 md:p-8">
+            
+            <!-- TAB 1: TUJUAN & PETA KONSEP -->
+            <div id="tab1" class="tab-content active flex-col space-y-6">
+                <div class="border-b-2 border-amber-400 pb-3">
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-indigo-950 flex items-center gap-3">
+                        <span class="bg-indigo-900 text-amber-400 w-10 h-10 rounded-xl flex items-center justify-center shadow"><i class="fa-solid fa-flag"></i></span>
+                        Tujuan & Indikator Pembelajaran
+                    </h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- TP Card -->
+                    <div class="bg-white p-6 rounded-2xl shadow-md border-l-8 border-indigo-900 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="text-3xl text-indigo-900"><i class="fa-solid fa-bullseye"></i></span>
+                                <h3 class="text-xl font-bold text-indigo-950">Tujuan Pembelajaran</h3>
+                            </div>
+                            <p class="text-slate-600 leading-relaxed text-sm md:text-base">
+                                Peserta didik mampu <strong class="text-indigo-900">menganalisis, membedakan, dan memecahkan</strong> masalah kontekstual menggunakan kaidah pencacahan (aturan penjumlahan dan aturan perkalian) secara bernalar kritis, kreatif, dan mandiri.
+                            </p>
+                        </div>
+                        <div class="mt-6 bg-slate-50 p-4 rounded-xl border border-slate-100 flex items-center gap-3 text-xs text-slate-500">
+                            <i class="fa-solid fa-info-circle text-indigo-600 text-lg"></i>
+                            <span>Sangat disarankan untuk mencoba simulasi di <strong>Tab Playground</strong> setelah mempelajari materi dasar.</span>
+                        </div>
+                    </div>
+
+                    <!-- Indikator Card -->
+                    <div class="bg-white p-6 rounded-2xl shadow-md border-l-8 border-amber-500">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="text-3xl text-amber-500"><i class="fa-solid fa-clipboard-check"></i></span>
+                            <h3 class="text-xl font-bold text-indigo-950">Indikator Keberhasilan</h3>
+                        </div>
+                        <ul class="space-y-3.5 text-sm text-slate-600">
+                            <li class="flex items-start gap-3">
+                                <span class="bg-amber-100 text-amber-800 w-5 h-5 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</span>
+                                <span>Mengidentifikasi kejadian saling lepas dan menerapkan <strong>Aturan Penjumlahan</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="bg-amber-100 text-amber-800 w-5 h-5 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</span>
+                                <span>Mengidentifikasi kejadian berurutan dan menerapkan <strong>Aturan Perkalian</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="bg-amber-100 text-amber-800 w-5 h-5 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</span>
+                                <span>Menyelesaikan persoalan pengisian tempat (<strong>Filling Slots</strong>) tanpa pengulangan.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="bg-amber-100 text-amber-800 w-5 h-5 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">4</span>
+                                <span>Menganalisis perbedaan skenario nyata kapan penjumlahan atau perkalian harus digunakan.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Concept Contrast Bar -->
+                <div class="bg-indigo-900 text-white rounded-2xl p-6 shadow-md">
+                    <h3 class="text-lg font-bold mb-4 text-center text-amber-300">Bagaimana Cara Cepat Membedakannya?</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-center">
+                        <div class="bg-indigo-950 p-4 rounded-xl border border-indigo-800">
+                            <div class="text-amber-400 text-xl font-black mb-1">➕ ATURAN PENJUMLAHAN</div>
+                            <p class="text-xs text-indigo-200">Kejadian Saling Lepas (Tidak bisa terjadi bersamaan)</p>
+                            <div class="mt-2 text-2xl font-black text-white">Kata Kunci: "ATAU"</div>
+                        </div>
+                        <div class="bg-indigo-950 p-4 rounded-xl border border-indigo-800">
+                            <div class="text-emerald-400 text-xl font-black mb-1">✖️ ATURAN PERKALIAN</div>
+                            <p class="text-xs text-indigo-200">Kejadian Berurutan / Bergantung (Harus terjadi serentak)</p>
+                            <div class="mt-2 text-2xl font-black text-white">Kata Kunci: "DAN"</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: MATERI ATURAN PENJUMLAHAN -->
+            <div id="tab2" class="tab-content flex-col space-y-6">
+                <div class="border-b-2 border-amber-400 pb-3">
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-indigo-950 flex items-center gap-3">
+                        <span class="bg-indigo-900 text-amber-400 w-10 h-10 rounded-xl flex items-center justify-center shadow"><i class="fa-solid fa-plus-circle"></i></span>
+                        Materi: Aturan Penjumlahan
+                    </h2>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-md p-6 md:p-8 flex flex-col lg:flex-row gap-8">
+                    <!-- Left Column: Concept details -->
+                    <div class="flex-1 space-y-5">
+                        <div class="bg-indigo-50 p-5 rounded-2xl border-l-4 border-indigo-900">
+                            <h3 class="text-lg font-bold text-indigo-950 mb-1">Definisi Kejadian Saling Lepas</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Aturan penjumlahan dipakai ketika Anda dihadapkan pada beberapa alternatif pilihan yang **tidak bisa dipilih secara bersamaan**. Memilih satu opsi berarti menghilangkan kesempatan memilih opsi lainnya pada saat yang sama.
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2">Formula Matematika</h4>
+                            <div class="bg-gradient-to-r from-indigo-900 to-indigo-950 text-white p-5 rounded-2xl shadow-inner relative overflow-hidden">
+                                <div class="absolute -right-6 -bottom-6 text-indigo-800 text-8xl font-black select-none opacity-20">+</div>
+                                <p class="text-sm text-indigo-200">Jika aktivitas A memiliki <span class="text-amber-400 font-bold">m</span> cara, dan aktivitas B memiliki <span class="text-amber-400 font-bold">n</span> cara, serta kedua aktivitas tidak dapat dilakukan bersama:</p>
+                                <div class="text-center py-4 text-3xl font-extrabold text-amber-400 tracking-wide border-t border-indigo-800 mt-3">
+                                    Total Cara = m + n
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column: Visual Demonstration -->
+                    <div class="flex-1 bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+                        <div class="text-center">
+                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-widest block mb-4">Representasi Visual Sederhana</span>
+                            <div class="flex flex-wrap justify-center items-center gap-4">
+                                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center w-28">
+                                    <div class="text-3xl mb-1">🚗</div>
+                                    <div class="text-xs font-bold text-indigo-900">2 Pilihan Mobil</div>
+                                </div>
+                                <div class="text-xl font-bold text-amber-500 uppercase">Atau</div>
+                                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center w-28">
+                                    <div class="text-3xl mb-1">🏍️</div>
+                                    <div class="text-xs font-bold text-indigo-900">3 Pilihan Motor</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 bg-amber-50 border border-amber-200/60 p-4 rounded-xl text-center text-sm text-slate-700">
+                            <p class="font-bold text-indigo-950"><i class="fa-solid fa-user-circle mr-1.5 text-amber-600"></i>Skenario Nyata:</p>
+                            <p class="mt-1">Andi ingin pergi ke kantor. Dia hanya bisa mengendarai 1 kendaraan secara fisik. Oleh karena itu, jumlah total cara Andi berkendara ke kantor adalah <span class="font-extrabold text-indigo-900">2 + 3 = 5 cara</span>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: CONTOH PENJUMLAHAN -->
+            <div id="tab3" class="tab-content flex-col space-y-6">
+                <div class="border-b-2 border-amber-400 pb-3">
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-indigo-950 flex items-center gap-3">
+                        <span class="bg-indigo-900 text-amber-400 w-10 h-10 rounded-xl flex items-center justify-center shadow"><i class="fa-solid fa-lightbulb"></i></span>
+                        Studi Kasus Kontekstual: Aturan Penjumlahan
+                    </h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Case Study 1 -->
+                    <div class="bg-white rounded-2xl shadow-md p-6 border-t-8 border-indigo-950 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="bg-indigo-100 text-indigo-900 text-xs font-extrabold px-3 py-1 rounded-full">KASUS 1</span>
+                                <span class="text-slate-400 text-sm"><i class="fa-solid fa-plane-departure"></i></span>
+                            </div>
+                            <h3 class="text-xl font-bold text-indigo-950 mb-3">Memilih Jalur Transportasi Wisata</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Bu Riska ingin berlibur dari Surabaya ke Bali. Melalui biro travel, tersedia <strong>3 jenis maskapai penerbangan</strong> dan <strong>4 operator armada bus antar kota</strong>. Berapa pilihan transportasi alternatif yang bisa diambil?
+                            </p>
+                        </div>
+                        <div class="mt-6 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-1">Analisis & Penyelesaian:</span>
+                            <p class="text-xs text-slate-500 mb-2">Karena Bu Riska tidak mungkin terbang naik pesawat sekaligus menumpangi bus pada detik yang bersamaan (Saling Lepas).</p>
+                            <p class="text-indigo-950 font-bold text-sm"><i class="fa-solid fa-calculator text-amber-500 mr-1.5"></i> Banyak opsi = 3 + 4 = <span class="text-indigo-600 text-lg font-black">7 rute berbeda</span>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Case Study 2 -->
+                    <div class="bg-white rounded-2xl shadow-md p-6 border-t-8 border-amber-500 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full">KASUS 2</span>
+                                <span class="text-slate-400 text-sm"><i class="fa-solid fa-book-open"></i></span>
+                            </div>
+                            <h3 class="text-xl font-bold text-indigo-950 mb-3">Memilih Referensi Tugas Mandiri</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Dodi diwajibkan guru sejarah untuk membaca <strong>satu karya literatur</strong>. Di perpustakaan sekolah terdapat <strong>5 judul buku ensiklopedia</strong>, <strong>3 buah jurnal ilmiah</strong>, dan <strong>4 buku sejarah biografi</strong>. Berapa cara Dodi memilih bacaan tersebut?
+                            </p>
+                        </div>
+                        <div class="mt-6 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-1">Analisis & Penyelesaian:</span>
+                            <p class="text-xs text-slate-500 mb-2">Dodi hanya diwajibkan memilih tepat satu karya tunggal.</p>
+                            <p class="text-indigo-950 font-bold text-sm"><i class="fa-solid fa-calculator text-amber-500 mr-1.5"></i> Banyak pilihan = 5 + 3 + 4 = <span class="text-indigo-600 text-lg font-black">12 pilihan literatur</span>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: LATIHAN INTERAKTIF PENJUMLAHAN -->
+            <div id="tab4" class="tab-content flex-col space-y-6">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b-2 border-amber-400 pb-3">
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-indigo-950 flex items-center gap-3">
+                        <span class="bg-indigo-900 text-amber-400 w-10 h-10 rounded-xl flex items-center justify-center shadow"><i class="fa-solid fa-square-check"></i></span>
+                        Latihan Mandiri: Aturan Penjumlahan
+                    </h2>
+                    <span class="bg-indigo-100 text-indigo-900 px-4 py-1.5 rounded-full font-bold text-xs"><i class="fa-solid fa-tasks mr-1"></i> 8 Soal Pemahaman Kontrol</span>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+                    <!-- Q1 -->
+                    <div id="qCard-add1" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-slate-400">SOAL 1</span>
+                                <span id="status-add1" class="text-xs font-bold text-slate-400"><i class="fa-solid fa-circle-question"></i> Belum Dinilai</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed min-h-[80px]">
+                                Di dealer motor, terdapat 4 jenis skuter matic, 3 jenis motor sport, dan 2 jenis motor bebek tipe manual. Apabila Adi hanya boleh memilih 1 unit motor, berapa banyak opsi pemilihan?
+                            </p>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <button onclick="toggleExplanation('ans-add1')" class="w-full bg-indigo-950 text-white text-xs py-2 rounded-xl hover:bg-amber-500 hover:text-indigo-950 transition-colors font-semibold">Tampilkan Pembahasan</button>
+                            <div id="ans-add1" class="hidden p-3 bg-indigo-50 border border-indigo-100 rounded-xl text-xs text-indigo-950">
+                                <strong>Cara: 4 + 3 + 2 = 9</strong>. Hanya memilih salah satu motor secara mandiri.
+                            </div>
+                            <!-- Evaluation controls -->
+                            <div class="flex items-center gap-1.5 pt-1.5 border-t border-slate-100">
+                                <button onclick="markQuestion('add1', true)" class="flex-1 py-1 px-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-check"></i> Paham</button>
+                                <button onclick="markQuestion('add1', false)" class="flex-1 py-1 px-2 bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-times"></i> Belum</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div id="qCard-add2" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-slate-400">SOAL 2</span>
+                                <span id="status-add2" class="text-xs font-bold text-slate-400"><i class="fa-solid fa-circle-question"></i> Belum Dinilai</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed min-h-[80px]">
+                                Pak Ridwan dapat memilih transportasi kerja berupa 3 jenis kereta komuter atau 5 jenis armada bus trans. Berapa cara Pak Ridwan memilih moda transportasi kerja?
+                            </p>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <button onclick="toggleExplanation('ans-add2')" class="w-full bg-indigo-950 text-white text-xs py-2 rounded-xl hover:bg-amber-500 hover:text-indigo-950 transition-colors font-semibold">Tampilkan Pembahasan</button>
+                            <div id="ans-add2" class="hidden p-3 bg-indigo-50 border border-indigo-100 rounded-xl text-xs text-indigo-950">
+                                <strong>Cara: 3 + 5 = 8 cara</strong>. Skenario alternatif saling lepas.
+                            </div>
+                            <div class="flex items-center gap-1.5 pt-1.5 border-t border-slate-100">
+                                <button onclick="markQuestion('add2', true)" class="flex-1 py-1 px-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-check"></i> Paham</button>
+                                <button onclick="markQuestion('add2', false)" class="flex-1 py-1 px-2 bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-times"></i> Belum</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div id="qCard-add3" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-slate-400">SOAL 3</span>
+                                <span id="status-add3" class="text-xs font-bold text-slate-400"><i class="fa-solid fa-circle-question"></i> Belum Dinilai</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed min-h-[80px]">
+                                Di lemari terdapat 6 baju batik formal, 5 kemeja polos, dan 3 kaos polo santai. Jika Siska berniat mengenakan 1 pakaian formal untuk pesta reuni, ada berapa pilihan baju?
+                            </p>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <button onclick="toggleExplanation('ans-add3')" class="w-full bg-indigo-950 text-white text-xs py-2 rounded-xl hover:bg-amber-500 hover:text-indigo-950 transition-colors font-semibold">Tampilkan Pembahasan</button>
+                            <div id="ans-add3" class="hidden p-3 bg-indigo-50 border border-indigo-100 rounded-xl text-xs text-indigo-950">
+                                <strong>Cara: 6 + 5 + 3 = 14 pilihan baju</strong>. Menunjuk salah satu pakaian atasan secara eksklusif.
+                            </div>
+                            <div class="flex items-center gap-1.5 pt-1.5 border-t border-slate-100">
+                                <button onclick="markQuestion('add3', true)" class="flex-1 py-1 px-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-check"></i> Paham</button>
+                                <button onclick="markQuestion('add3', false)" class="flex-1 py-1 px-2 bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-times"></i> Belum</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div id="qCard-add4" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-slate-400">SOAL 4</span>
+                                <span id="status-add4" class="text-xs font-bold text-slate-400"><i class="fa-solid fa-circle-question"></i> Belum Dinilai</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed min-h-[80px]">
+                                Siswa baru hanya diizinkan memilih satu unit organisasi ekstrakurikuler. Tersedia 3 ekskul seni kriya dan 4 ekskul bela diri. Berapa banyak pilihan untuk mendaftar?
+                            </p>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <button onclick="toggleExplanation('ans-add4')" class="w-full bg-indigo-950 text-white text-xs py-2 rounded-xl hover:bg-amber-500 hover:text-indigo-950 transition-colors font-semibold">Tampilkan Pembahasan</button>
+                            <div id="ans-add4" class="hidden p-3 bg-indigo-50 border border-indigo-100 rounded-xl text-xs text-indigo-950">
+                                <strong>Cara: 3 + 4 = 7 pilihan</strong>. Siswa dilarang keras merangkap.
+                            </div>
+                            <div class="flex items-center gap-1.5 pt-1.5 border-t border-slate-100">
+                                <button onclick="markQuestion('add4', true)" class="flex-1 py-1 px-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-check"></i> Paham</button>
+                                <button onclick="markQuestion('add4', false)" class="flex-1 py-1 px-2 bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-times"></i> Belum</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div id="qCard-add5" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-slate-400">SOAL 5</span>
+                                <span id="status-add5" class="text-xs font-bold text-slate-400"><i class="fa-solid fa-circle-question"></i> Belum Dinilai</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed min-h-[80px]">
+                                Untuk melanjutkan studi pascasarjana, Budi menargetkan 4 program studi di PTN Jawa Barat dan 3 program studi di PTN Jawa Timur. Jika hanya boleh memilih 1, berapa opsinya?
+                            </p>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <button onclick="toggleExplanation('ans-add5')" class="w-full bg-indigo-950 text-white text-xs py-2 rounded-xl hover:bg-amber-500 hover:text-indigo-950 transition-colors font-semibold">Tampilkan Pembahasan</button>
+                            <div id="ans-add5" class="hidden p-3 bg-indigo-50 border border-indigo-100 rounded-xl text-xs text-indigo-950">
+                                <strong>Cara: 4 + 3 = 7 pilihan</strong>. Saling lepas secara teritorial.
+                            </div>
+                            <div class="flex items-center gap-1.5 pt-1.5 border-t border-slate-100">
+                                <button onclick="markQuestion('add5', true)" class="flex-1 py-1 px-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-check"></i> Paham</button>
+                                <button onclick="markQuestion('add5', false)" class="flex-1 py-1 px-2 bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-times"></i> Belum</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q6 -->
+                    <div id="qCard-add6" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-slate-400">SOAL 6</span>
+                                <span id="status-add6" class="text-xs font-bold text-slate-400"><i class="fa-solid fa-circle-question"></i> Belum Dinilai</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed min-h-[80px]">
+                                Sebuah kedai menyediakan bonus gratis akhir pekan: 8 jenis teh herbal, 6 kopi arabika, dan 4 soda buah. Tiap pembeli hanya berhak menukarkan 1 menu minuman gratis, berapa banyak pilihan?
+                            </p>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <button onclick="toggleExplanation('ans-add6')" class="w-full bg-indigo-950 text-white text-xs py-2 rounded-xl hover:bg-amber-500 hover:text-indigo-950 transition-colors font-semibold">Tampilkan Pembahasan</button>
+                            <div id="ans-add6" class="hidden p-3 bg-indigo-50 border border-indigo-100 rounded-xl text-xs text-indigo-950">
+                                <strong>Cara: 8 + 6 + 4 = 18 pilihan</strong>.
+                            </div>
+                            <div class="flex items-center gap-1.5 pt-1.5 border-t border-slate-100">
+                                <button onclick="markQuestion('add6', true)" class="flex-1 py-1 px-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-check"></i> Paham</button>
+                                <button onclick="markQuestion('add6', false)" class="flex-1 py-1 px-2 bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-times"></i> Belum</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div id="qCard-add7" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-slate-400">SOAL 7</span>
+                                <span id="status-add7" class="text-xs font-bold text-slate-400"><i class="fa-solid fa-circle-question"></i> Belum Dinilai</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed min-h-[80px]">
+                                Dari 7 siswa laki-laki dan 8 siswa perempuan berprestasi, sekolah akan menunjuk tepat 1 duta terbaik untuk mewakili sekolah di kancah nasional. Berapa cara penunjukan tersebut?
+                            </p>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <button onclick="toggleExplanation('ans-add7')" class="w-full bg-indigo-950 text-white text-xs py-2 rounded-xl hover:bg-amber-500 hover:text-indigo-950 transition-colors font-semibold">Tampilkan Pembahasan</button>
+                            <div id="ans-add7" class="hidden p-3 bg-indigo-50 border border-indigo-100 rounded-xl text-xs text-indigo-950">
+                                <strong>Cara: 7 + 8 = 15 cara</strong>. Hanya terpilih 1 siswa tunggal.
+                            </div>
+                            <div class="flex items-center gap-1.5 pt-1.5 border-t border-slate-100">
+                                <button onclick="markQuestion('add7', true)" class="flex-1 py-1 px-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-check"></i> Paham</button>
+                                <button onclick="markQuestion('add7', false)" class="flex-1 py-1 px-2 bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-times"></i> Belum</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q8 -->
+                    <div id="qCard-add8" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-slate-400">SOAL 8</span>
+                                <span id="status-add8" class="text-xs font-bold text-slate-400"><i class="fa-solid fa-circle-question"></i> Belum Dinilai</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed min-h-[80px]">
+                                Panitia festival seni ingin memilih satu lokasi pertunjukan dari 5 opsi panggung indoor tertutup, 4 panggung taman terbuka, dan 2 panggung terapung di danau. Ada berapa cara pemilihan?
+                            </p>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <button onclick="toggleExplanation('ans-add8')" class="w-full bg-indigo-950 text-white text-xs py-2 rounded-xl hover:bg-amber-500 hover:text-indigo-950 transition-colors font-semibold">Tampilkan Pembahasan</button>
+                            <div id="ans-add8" class="hidden p-3 bg-indigo-50 border border-indigo-100 rounded-xl text-xs text-indigo-950">
+                                <strong>Cara: 5 + 4 + 2 = 11 cara pemilihan panggung</strong>.
+                            </div>
+                            <div class="flex items-center gap-1.5 pt-1.5 border-t border-slate-100">
+                                <button onclick="markQuestion('add8', true)" class="flex-1 py-1 px-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-check"></i> Paham</button>
+                                <button onclick="markQuestion('add8', false)" class="flex-1 py-1 px-2 bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-times"></i> Belum</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: MATERI ATURAN PERKALIAN -->
+            <div id="tab5" class="tab-content flex-col space-y-6">
+                <div class="border-b-2 border-amber-400 pb-3">
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-indigo-950 flex items-center gap-3">
+                        <span class="bg-indigo-900 text-amber-400 w-10 h-10 rounded-xl flex items-center justify-center shadow"><i class="fa-solid fa-times-circle"></i></span>
+                        Materi: Aturan Perkalian
+                    </h2>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden flex flex-col border border-slate-200">
+                    <!-- Sub-tabs internal -->
+                    <div class="flex border-b border-slate-200 bg-slate-50">
+                        <button onclick="switchSubTab('sub1')" id="subBtn1" class="sub-nav-btn active-sub px-6 py-4 font-bold text-sm text-indigo-900 border-b-2 border-indigo-900 bg-white">
+                            <i class="fa-solid fa-gears mr-2"></i>1. Konsep Dasar & Hubungan
+                        </button>
+                        <button onclick="switchSubTab('sub2')" id="subBtn2" class="sub-nav-btn px-6 py-4 font-semibold text-sm text-slate-500 hover:text-indigo-900 transition-colors">
+                            <i class="fa-solid fa-table-cells mr-2"></i>2. Aturan Pengisian Tempat (Filling Slots)
+                        </button>
+                    </div>
+
+                    <!-- Sub-tab 1: Konsep -->
+                    <div id="sub1" class="sub-content p-6 md:p-8 flex flex-col lg:flex-row gap-8">
+                        <div class="flex-1 space-y-4">
+                            <div class="bg-indigo-50 p-5 rounded-2xl border-l-4 border-indigo-900">
+                                <h3 class="text-lg font-bold text-indigo-950 mb-1">Kejadian Berurutan / Terjadi Bersama</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed">
+                                    Aturan perkalian digunakan saat Anda harus memilih **beberapa komponen sekaligus** secara berurutan untuk membentuk satu kombinasi hasil. Opsi pertama **DAN** opsi kedua keduanya harus terjadi.
+                                </p>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Bentuk Rumus Pokok</h4>
+                                <div class="bg-gradient-to-r from-indigo-900 to-indigo-950 text-white p-5 rounded-2xl shadow-inner relative overflow-hidden">
+                                    <div class="absolute -right-6 -bottom-6 text-indigo-800 text-8xl font-black select-none opacity-20">×</div>
+                                    <p class="text-sm text-indigo-200">Jika aktivitas pertama memiliki <span class="text-amber-400 font-bold">m</span> cara, dilanjutkan aktivitas kedua memiliki <span class="text-amber-400 font-bold">n</span> cara secara simultan:</p>
+                                    <div class="text-center py-4 text-3xl font-extrabold text-amber-400 tracking-wide mt-3 border-t border-indigo-800">
+                                        Total Kombinasi = m × n
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex-1 bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col items-center justify-center">
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Ilustrasi Hubungan Diagram Cabang</p>
+                            <!-- Simple SVG Diagram tree -->
+                            <svg class="w-full max-w-[280px] h-36" viewBox="0 0 300 150">
+                                <line x1="30" y1="75" x2="110" y2="35" stroke="#1e3a8a" stroke-width="2.5"/>
+                                <line x1="30" y1="75" x2="110" y2="115" stroke="#1e3a8a" stroke-width="2.5"/>
+                                <line x1="130" y1="35" x2="220" y2="20" stroke="#f59e0b" stroke-width="2.5"/>
+                                <line x1="130" y1="35" x2="220" y2="55" stroke="#f59e0b" stroke-width="2.5"/>
+                                <line x1="130" y1="115" x2="220" y2="95" stroke="#f59e0b" stroke-width="2.5"/>
+                                <line x1="130" y1="115" x2="220" y2="135" stroke="#f59e0b" stroke-width="2.5"/>
+                                <circle cx="30" cy="75" r="10" fill="#1e3a8a"/>
+                                <circle cx="120" cy="35" r="10" fill="#1e3a8a"/>
+                                <circle cx="120" cy="115" r="10" fill="#1e3a8a"/>
+                                <text x="115" y="39" fill="white" font-size="10" font-weight="bold" text-anchor="middle">A</text>
+                                <text x="115" y="119" fill="white" font-size="10" font-weight="bold" text-anchor="middle">B</text>
+                                <text x="235" y="24" fill="#1e3a8a" font-size="11" font-weight="bold">Slot A1</text>
+                                <text x="235" y="59" fill="#1e3a8a" font-size="11" font-weight="bold">Slot A2</text>
+                                <text x="235" y="99" fill="#1e3a8a" font-size="11" font-weight="bold">Slot B1</text>
+                                <text x="235" y="139" fill="#1e3a8a" font-size="11" font-weight="bold">Slot B2</text>
+                            </svg>
+                            <p class="text-xs font-bold text-indigo-900 mt-4 text-center">Setiap 2 Pilihan Utama berhak dipasangkan dengan 2 Opsi Cabang. Total = 2 × 2 = 4 Kombinasi</p>
+                        </div>
+                    </div>
+
+                    <!-- Sub-tab 2: Filling Slots -->
+                    <div id="sub2" class="sub-content p-6 md:p-8 hidden flex-col">
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-bold text-indigo-950"><i class="fa-solid fa-border-all text-amber-500 mr-1"></i>Metode Pengisian Tempat (Filling Slots)</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Digunakan untuk merancang struktur susunan objek (misal: menyusun kombinasi angka sandi koper, nomor plat kendaraan, struktur kepemimpinan organisasi) dengan memperhatikan ketentuan "boleh berulang" atau "tidak boleh berulang".
+                            </p>
+                            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                                <p class="text-xs font-extrabold text-slate-400 uppercase tracking-wider mb-4 text-center">Contoh Kasus: Susun bilangan RATUSAN (3 Digit) dari angka {1, 3, 5, 7, 9} TANPA pengulangan angka</p>
+                                <div class="flex justify-center items-center gap-3">
+                                    <div class="text-center">
+                                        <span class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Digit 1 (Ratusan)</span>
+                                        <div class="w-14 h-14 bg-indigo-950 text-amber-400 font-extrabold text-2xl flex items-center justify-center rounded-xl shadow-md border border-indigo-900">5</div>
+                                        <span class="text-[9px] text-slate-500 block mt-1">Sisa 5 opsi</span>
+                                    </div>
+                                    <div class="text-xl font-bold text-slate-300">×</div>
+                                    <div class="text-center">
+                                        <span class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Digit 2 (Puluhan)</span>
+                                        <div class="w-14 h-14 bg-indigo-950 text-amber-400 font-extrabold text-2xl flex items-center justify-center rounded-xl shadow-md border border-indigo-900">4</div>
+                                        <span class="text-[9px] text-slate-500 block mt-1">Sisa 4 opsi</span>
+                                    </div>
+                                    <div class="text-xl font-bold text-slate-300">×</div>
+                                    <div class="text-center">
+                                        <span class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Digit 3 (Satuan)</span>
+                                        <div class="w-14 h-14 bg-indigo-950 text-amber-400 font-extrabold text-2xl flex items-center justify-center rounded-xl shadow-md border border-indigo-900">3</div>
+                                        <span class="text-[9px] text-slate-500 block mt-1">Sisa 3 opsi</span>
+                                    </div>
+                                </div>
+                                <div class="text-center mt-6">
+                                    <div class="text-sm text-slate-500">Maka kalkulasi matematisnya adalah:</div>
+                                    <div class="text-xl font-black text-indigo-900 mt-1">5 × 4 × 3 = <span class="text-amber-500">60 bilangan berbeda</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 6: CONTOH PERKALIAN -->
+            <div id="tab6" class="tab-content flex-col space-y-6">
+                <div class="border-b-2 border-amber-400 pb-3">
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-indigo-950 flex items-center gap-3">
+                        <span class="bg-indigo-900 text-amber-400 w-10 h-10 rounded-xl flex items-center justify-center shadow"><i class="fa-solid fa-lightbulb"></i></span>
+                        Studi Kasus Kontekstual: Aturan Perkalian
+                    </h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Case Study 1 -->
+                    <div class="bg-white rounded-2xl shadow-md p-6 border-t-8 border-indigo-950 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="bg-indigo-100 text-indigo-900 text-xs font-extrabold px-3 py-1 rounded-full">KASUS 1</span>
+                                <span class="text-slate-400 text-sm"><i class="fa-solid fa-shirt"></i></span>
+                            </div>
+                            <h3 class="text-xl font-bold text-indigo-950 mb-3">Memadukan Pakaian Harian</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Dino memiliki <strong>5 kemeja batik</strong> dan <strong>3 celana panjang formal</strong>. Dino berniat menghadiri pesta pelantikan, maka berapa banyak perpaduan kemeja batik dan celana panjang yang dapat Dino kenakan?
+                            </p>
+                        </div>
+                        <div class="mt-6 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-1">Analisis & Penyelesaian:</span>
+                            <p class="text-xs text-slate-500 mb-2">Karena Dino harus mengenakan kemeja DAN celana secara bersamaan untuk kesopanan umum (tidak saling lepas).</p>
+                            <p class="text-indigo-950 font-bold text-sm"><i class="fa-solid fa-calculator text-emerald-500 mr-1.5"></i> Setelan berbeda = 5 × 3 = <span class="text-indigo-600 text-lg font-black">15 pasang pakaian</span>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Case Study 2 -->
+                    <div class="bg-white rounded-2xl shadow-md p-6 border-t-8 border-amber-500 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full">KASUS 2</span>
+                                <span class="text-slate-400 text-sm"><i class="fa-solid fa-lock"></i></span>
+                            </div>
+                            <h3 class="text-xl font-bold text-indigo-950 mb-3">Sistem Pengunci Brankas</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Suatu kunci loker kombinasi digital terdiri atas <strong>3 digit angka sandi rahasia</strong>. Angka-angka pembentuk boleh diambil dari himpunan bilangan {0, 1, 2, ..., 9}. Jika angka boleh berulang, berapa maksimal variasi sandi?
+                            </p>
+                        </div>
+                        <div class="mt-6 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-1">Analisis & Penyelesaian:</span>
+                            <p class="text-xs text-slate-500 mb-2">Setiap slot digit dari 3 ruang tersebut berhak diisi oleh 10 angka berbeda.</p>
+                            <p class="text-indigo-950 font-bold text-sm"><i class="fa-solid fa-calculator text-emerald-500 mr-1.5"></i> Kombinasi = 10 × 10 × 10 = <span class="text-indigo-600 text-lg font-black">1.000 kombinasi sandi</span>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 7: LATIHAN INTERAKTIF PERKALIAN -->
+            <div id="tab7" class="tab-content flex-col space-y-6">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b-2 border-amber-400 pb-3">
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-indigo-950 flex items-center gap-3">
+                        <span class="bg-indigo-900 text-amber-400 w-10 h-10 rounded-xl flex items-center justify-center shadow"><i class="fa-solid fa-square-check"></i></span>
+                        Latihan Mandiri: Aturan Perkalian
+                    </h2>
+                    <span class="bg-indigo-100 text-indigo-900 px-4 py-1.5 rounded-full font-bold text-xs"><i class="fa-solid fa-tasks mr-1"></i> 8 Soal Pemahaman Kontrol</span>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+                    <!-- Q1 -->
+                    <div id="qCard-mul1" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-slate-400">SOAL 1</span>
+                                <span id="status-mul1" class="text-xs font-bold text-slate-400"><i class="fa-solid fa-circle-question"></i> Belum Dinilai</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed min-h-[80px]">
+                                Perjalanan dari kota A ke kota B dapat ditempuh melalui 3 jalur. Dari kota B ke kota C tersedia 5 jalur berbeda. Berapa banyak rute dari A ke C melalui B?
+                            </p>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <button onclick="toggleExplanation('ans-mul1')" class="w-full bg-indigo-950 text-white text-xs py-2 rounded-xl hover:bg-amber-500 hover:text-indigo-950 transition-colors font-semibold">Tampilkan Pembahasan</button>
+                            <div id="ans-mul1" class="hidden p-3 bg-indigo-50 border border-indigo-100 rounded-xl text-xs text-indigo-950">
+                                <strong>Cara: 3 × 5 = 15 rute berbeda</strong>. Tahapan berurutan (Kejadian Bergantung).
+                            </div>
+                            <div class="flex items-center gap-1.5 pt-1.5 border-t border-slate-100">
+                                <button onclick="markQuestion('mul1', true)" class="flex-1 py-1 px-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-check"></i> Paham</button>
+                                <button onclick="markQuestion('mul1', false)" class="flex-1 py-1 px-2 bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-times"></i> Belum</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div id="qCard-mul2" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-slate-400">SOAL 2</span>
+                                <span id="status-mul2" class="text-xs font-bold text-slate-400"><i class="fa-solid fa-circle-question"></i> Belum Dinilai</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed min-h-[80px]">
+                                Sebuah kedai menawarkan paket sarapan: 3 pilihan bubur sereal, 4 jenis pelengkap buah, dan 2 saus pemanis. Berapa kombinasi hidangan paket sarapan?
+                            </p>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <button onclick="toggleExplanation('ans-mul2')" class="w-full bg-indigo-950 text-white text-xs py-2 rounded-xl hover:bg-amber-500 hover:text-indigo-950 transition-colors font-semibold">Tampilkan Pembahasan</button>
+                            <div id="ans-mul2" class="hidden p-3 bg-indigo-50 border border-indigo-100 rounded-xl text-xs text-indigo-950">
+                                <strong>Cara: 3 × 4 × 2 = 24 paket</strong>. Semua komponen harus ada di piring saji.
+                            </div>
+                            <div class="flex items-center gap-1.5 pt-1.5 border-t border-slate-100">
+                                <button onclick="markQuestion('mul2', true)" class="flex-1 py-1 px-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-check"></i> Paham</button>
+                                <button onclick="markQuestion('mul2', false)" class="flex-1 py-1 px-2 bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-times"></i> Belum</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div id="qCard-mul3" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-slate-400">SOAL 3</span>
+                                <span id="status-mul3" class="text-xs font-bold text-slate-400"><i class="fa-solid fa-circle-question"></i> Belum Dinilai</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed min-h-[80px]">
+                                Terdapat 6 kandidat terbaik yang akan mengisi posisi struktural kelas: Ketua Kelas, Sekretaris, dan Bendahara. Apabila dilarang rangkap jabatan, berapa variasi formasi?
+                            </p>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <button onclick="toggleExplanation('ans-mul3')" class="w-full bg-indigo-950 text-white text-xs py-2 rounded-xl hover:bg-amber-500 hover:text-indigo-950 transition-colors font-semibold">Tampilkan Pembahasan</button>
+                            <div id="ans-mul3" class="hidden p-3 bg-indigo-50 border border-indigo-100 rounded-xl text-xs text-indigo-950">
+                                <strong>Cara: 6 × 5 × 4 = 120 formasi</strong>. Menggunakan prinsip pengisian tempat berkurang 1 ditiap tingkat.
+                            </div>
+                            <div class="flex items-center gap-1.5 pt-1.5 border-t border-slate-100">
+                                <button onclick="markQuestion('mul3', true)" class="flex-1 py-1 px-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-check"></i> Paham</button>
+                                <button onclick="markQuestion('mul3', false)" class="flex-1 py-1 px-2 bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-times"></i> Belum</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div id="qCard-mul4" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-slate-400">SOAL 4</span>
+                                <span id="status-mul4" class="text-xs font-bold text-slate-400"><i class="fa-solid fa-circle-question"></i> Belum Dinilai</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed min-h-[80px]">
+                                Tersedia kumpulan angka {1, 2, 3, 4, 5, 6}. Akan dibuat nominal ratusan (3 digit) dan angka TIDAK boleh berulang. Berapa susunan bilangan berbeda yang terbentuk?
+                            </p>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <button onclick="toggleExplanation('ans-mul4')" class="w-full bg-indigo-950 text-white text-xs py-2 rounded-xl hover:bg-amber-500 hover:text-indigo-950 transition-colors font-semibold">Tampilkan Pembahasan</button>
+                            <div id="ans-mul4" class="hidden p-3 bg-indigo-50 border border-indigo-100 rounded-xl text-xs text-indigo-950">
+                                <strong>Cara: 6 × 5 × 4 = 120 bilangan berbeda</strong>. Pengisian slot ratusan, puluhan, dan satuan tanpa boleh berulang.
+                            </div>
+                            <div class="flex items-center gap-1.5 pt-1.5 border-t border-slate-100">
+                                <button onclick="markQuestion('mul4', true)" class="flex-1 py-1 px-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-check"></i> Paham</button>
+                                <button onclick="markQuestion('mul4', false)" class="flex-1 py-1 px-2 bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-times"></i> Belum</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div id="qCard-mul5" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-slate-400">SOAL 5</span>
+                                <span id="status-mul5" class="text-xs font-bold text-slate-400"><i class="fa-solid fa-circle-question"></i> Belum Dinilai</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed min-h-[80px]">
+                                Sandi gembok pengaman sepeda terdiri atas 4 slot nomor putar. Tiap slot berisi deretan nomor tunggal dari 0 hingga 9. Berapa variasi kode pin yang bisa dibuat?
+                            </p>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <button onclick="toggleExplanation('ans-mul5')" class="w-full bg-indigo-950 text-white text-xs py-2 rounded-xl hover:bg-amber-500 hover:text-indigo-950 transition-colors font-semibold">Tampilkan Pembahasan</button>
+                            <div id="ans-mul5" class="hidden p-3 bg-indigo-50 border border-indigo-100 rounded-xl text-xs text-indigo-950">
+                                <strong>Cara: 10 × 10 × 10 × 10 = 10.000 kombinasi</strong>. Angka berhak dipasang berulang ditiap slot putaran.
+                            </div>
+                            <div class="flex items-center gap-1.5 pt-1.5 border-t border-slate-100">
+                                <button onclick="markQuestion('mul5', true)" class="flex-1 py-1 px-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-check"></i> Paham</button>
+                                <button onclick="markQuestion('mul5', false)" class="flex-1 py-1 px-2 bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-times"></i> Belum</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q6 -->
+                    <div id="qCard-mul6" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-slate-400">SOAL 6</span>
+                                <span id="status-mul6" class="text-xs font-bold text-slate-400"><i class="fa-solid fa-circle-question"></i> Belum Dinilai</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed min-h-[80px]">
+                                Eksperimen fisika melempar bersamaan 2 buah dadu bermata enam {1,2,3,4,5,6} dan 1 keping koin logam. Ada berapa total titik sampel ruang kejadian yang timbul?
+                            </p>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <button onclick="toggleExplanation('ans-mul6')" class="w-full bg-indigo-950 text-white text-xs py-2 rounded-xl hover:bg-amber-500 hover:text-indigo-950 transition-colors font-semibold">Tampilkan Pembahasan</button>
+                            <div id="ans-mul6" class="hidden p-3 bg-indigo-50 border border-indigo-100 rounded-xl text-xs text-indigo-950">
+                                <strong>Cara: 6 (dadu 1) × 6 (dadu 2) × 2 (koin) = 72 kejadian</strong>.
+                            </div>
+                            <div class="flex items-center gap-1.5 pt-1.5 border-t border-slate-100">
+                                <button onclick="markQuestion('mul6', true)" class="flex-1 py-1 px-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-check"></i> Paham</button>
+                                <button onclick="markQuestion('mul6', false)" class="flex-1 py-1 px-2 bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-times"></i> Belum</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div id="qCard-mul7" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-slate-400">SOAL 7</span>
+                                <span id="status-mul7" class="text-xs font-bold text-slate-400"><i class="fa-solid fa-circle-question"></i> Belum Dinilai</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed min-h-[80px]">
+                                Akan dicetak plat motor uji coba dengan pola: 1 vokal huruf {A, I, U, E, O} di bagian awal, disusul 3 digit angka ganjil {1, 3, 5, 7, 9} (boleh berulang). Ada berapa plat yang tercetak?
+                            </p>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <button onclick="toggleExplanation('ans-mul7')" class="w-full bg-indigo-950 text-white text-xs py-2 rounded-xl hover:bg-amber-500 hover:text-indigo-950 transition-colors font-semibold">Tampilkan Pembahasan</button>
+                            <div id="ans-mul7" class="hidden p-3 bg-indigo-50 border border-indigo-100 rounded-xl text-xs text-indigo-950">
+                                <strong>Cara: 5 × 5 × 5 × 5 = 625 pola plat motor</strong>.
+                            </div>
+                            <div class="flex items-center gap-1.5 pt-1.5 border-t border-slate-100">
+                                <button onclick="markQuestion('mul7', true)" class="flex-1 py-1 px-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-check"></i> Paham</button>
+                                <button onclick="markQuestion('mul7', false)" class="flex-1 py-1 px-2 bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-times"></i> Belum</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q8 -->
+                    <div id="qCard-mul8" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-slate-400">SOAL 8</span>
+                                <span id="status-mul8" class="text-xs font-bold text-slate-400"><i class="fa-solid fa-circle-question"></i> Belum Dinilai</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed min-h-[80px]">
+                                Seorang pramuniaga ingin menyusun pakaian manekin bergaya kasual. Ia memiliki 3 buah topi, 4 kaca mata hitam trendy, dan 3 jaket denim. Berapa gaya kombinasi yang bisa dibuat?
+                            </p>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <button onclick="toggleExplanation('ans-mul8')" class="w-full bg-indigo-950 text-white text-xs py-2 rounded-xl hover:bg-amber-500 hover:text-indigo-950 transition-colors font-semibold">Tampilkan Pembahasan</button>
+                            <div id="ans-mul8" class="hidden p-3 bg-indigo-50 border border-indigo-100 rounded-xl text-xs text-indigo-950">
+                                <strong>Cara: 3 × 4 × 3 = 36 kombinasi gaya kasual</strong>.
+                            </div>
+                            <div class="flex items-center gap-1.5 pt-1.5 border-t border-slate-100">
+                                <button onclick="markQuestion('mul8', true)" class="flex-1 py-1 px-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-check"></i> Paham</button>
+                                <button onclick="markQuestion('mul8', false)" class="flex-1 py-1 px-2 bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold rounded-lg transition-all text-center"><i class="fa-solid fa-times"></i> Belum</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 8: PLAYGROUND / SIMULASI INTERAKTIF -->
+            <div id="tab8" class="tab-content flex-col space-y-6">
+                <div class="border-b-2 border-emerald-500 pb-3">
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-indigo-950 flex items-center gap-3">
+                        <span class="bg-indigo-900 text-emerald-400 w-10 h-10 rounded-xl flex items-center justify-center shadow"><i class="fa-solid fa-gamepad"></i></span>
+                        Playground: Kalkulator Kaidah Pencacahan Dinamis
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-1">Eksperimen langsung dengan memasukkan jumlah variabel Anda sendiri dan saksikan hitungan matematika bekerja secara waktu-nyata!</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Control Settings Panel -->
+                    <div class="lg:col-span-5 bg-white p-6 rounded-2xl shadow-md border border-slate-100 space-y-5">
+                        <h3 class="text-lg font-bold text-indigo-950 flex items-center gap-2 border-b border-slate-100 pb-2">
+                            <i class="fa-solid fa-sliders text-emerald-500"></i>
+                            Atur Jumlah Variabel
+                        </h3>
+                        
+                        <!-- Input 1 -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between items-center text-sm">
+                                <label for="val-a" class="font-bold text-slate-700">Elemen A (Misal: 🚗 Mobil / 👕 Kemeja)</label>
+                                <span id="val-a-display" class="bg-indigo-50 text-indigo-950 font-bold px-2 py-0.5 rounded border border-indigo-100">4</span>
+                            </div>
+                            <input type="range" id="val-a" min="1" max="15" value="4" oninput="updatePlayground()" class="w-full accent-indigo-950">
+                        </div>
+
+                        <!-- Input 2 -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between items-center text-sm">
+                                <label for="val-b" class="font-bold text-slate-700">Elemen B (Misal: 🏍️ Motor / 👖 Celana)</label>
+                                <span id="val-b-display" class="bg-indigo-50 text-indigo-950 font-bold px-2 py-0.5 rounded border border-indigo-100">3</span>
+                            </div>
+                            <input type="range" id="val-b" min="1" max="15" value="3" oninput="updatePlayground()" class="w-full accent-indigo-950">
+                        </div>
+
+                        <!-- Input 3 -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between items-center text-sm">
+                                <label for="val-c" class="font-bold text-slate-700">Elemen C (Misal: 🚲 Sepeda / 👟 Sepatu)</label>
+                                <span id="val-c-display" class="bg-indigo-50 text-indigo-950 font-bold px-2 py-0.5 rounded border border-indigo-100">2</span>
+                            </div>
+                            <input type="range" id="val-c" min="0" max="10" value="2" oninput="updatePlayground()" class="w-full accent-indigo-950">
+                            <p class="text-[10px] text-slate-400">Atur ke 0 jika hanya ingin membandingkan dua elemen.</p>
+                        </div>
+                    </div>
+
+                    <!-- Math Processing & Output Panel -->
+                    <div class="lg:col-span-7 bg-indigo-950 text-white p-6 rounded-2xl shadow-md flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -right-16 -top-16 w-48 h-48 bg-white/5 rounded-full select-none pointer-events-none"></div>
+                        
+                        <div>
+                            <h3 class="text-lg font-bold text-amber-400 flex items-center gap-2 border-b border-indigo-900 pb-3">
+                                <i class="fa-solid fa-square-poll-vertical"></i>
+                                Komparasi Perhitungan Otomatis
+                            </h3>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                                <!-- Addition Outcome -->
+                                <div class="bg-indigo-900/60 p-4 rounded-xl border border-indigo-800">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Aturan Penjumlahan</span>
+                                        <span class="text-xs text-indigo-300">Hubungan "ATAU"</span>
+                                    </div>
+                                    <p class="text-[10px] text-indigo-200 leading-relaxed mb-3">Memilih <b>Satu</b> elemen tunggal dari keseluruhan opsi yang ada.</p>
+                                    
+                                    <div class="bg-indigo-950 p-3 rounded-lg text-center border border-indigo-900">
+                                        <div id="add-formula-text" class="text-xs text-indigo-300">4 + 3 + 2</div>
+                                        <div id="add-result-text" class="text-2xl font-black text-amber-400 mt-1">9 Opsi</div>
+                                    </div>
+                                </div>
+
+                                <!-- Multiplication Outcome -->
+                                <div class="bg-indigo-900/60 p-4 rounded-xl border border-indigo-800">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Aturan Perkalian</span>
+                                        <span class="text-xs text-indigo-300">Hubungan "DAN"</span>
+                                    </div>
+                                    <p class="text-[10px] text-indigo-200 leading-relaxed mb-3">Memasangkan <b>Semua</b> elemen menjadi satu kesatuan baru.</p>
+                                    
+                                    <div class="bg-indigo-950 p-3 rounded-lg text-center border border-indigo-900">
+                                        <div id="mul-formula-text" class="text-xs text-indigo-300">4 × 3 × 2</div>
+                                        <div id="mul-result-text" class="text-2xl font-black text-emerald-400 mt-1">24 Opsi</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 bg-indigo-900/40 p-4 rounded-xl border border-indigo-900">
+                            <span class="text-[10px] font-bold text-indigo-300 uppercase tracking-wider block mb-1">Kesimpulan Logika:</span>
+                            <p id="playground-summary" class="text-xs text-indigo-100 leading-relaxed">
+                                Jika memilih 1 transportasi, Anda memiliki 9 opsi. Namun, jika ingin membentuk perpaduan setelan lengkap (Elemen A & Elemen B & Elemen C), Anda memiliki 24 variasi kombinasi.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 9: PENGEMBANG -->
+            <div id="tab9" class="tab-content flex-col space-y-6">
+                <div class="border-b-2 border-amber-400 pb-3">
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-indigo-950 flex items-center gap-3">
+                        <span class="bg-indigo-900 text-amber-400 w-10 h-10 rounded-xl flex items-center justify-center shadow"><i class="fa-solid fa-user-tie"></i></span>
+                        Profil Pengembang
+                    </h2>
+                </div>
+                
+                <div class="flex justify-center items-center py-4 md:py-8">
+                    <div class="bg-white p-6 md:p-8 rounded-3xl shadow-xl border border-slate-100 max-w-md w-full text-center flex flex-col items-center relative overflow-hidden">
+                        <!-- Header Background Card -->
+                        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-r from-indigo-900 to-indigo-800"></div>
+                        
+                        <!-- Profile Image -->
+                        <div class="relative z-10 w-32 h-32 rounded-full p-1.5 bg-white shadow-lg mb-4 mt-8">
+                            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjlOMctj286sIZWWh58vI1lrqh5TnXsA6eqNkSWYcl6SIzGx3BVSMmXuh3xcyo4G7Ta8PpGqoGnozUeCWBzXqtUu1y3xhyFFKp96RXH4yTFj5y6MP-M2TN_QS_RfrA8qAnE7FEMKXvFDww6rCbsYWQ_zMtpxLb55lZlU7j9ft8YMqNRk0ev4zfcldKHVB0/s320/profil.png" alt="Profil Pengembang" class="w-full h-full object-cover rounded-full" onerror="this.src='https://placehold.co/320x320/1e1b4b/fbbf24?text=MN'">
+                        </div>
+                        
+                        <!-- Identity Info -->
+                        <h3 class="text-xl md:text-2xl font-extrabold text-indigo-950 mt-2">Muhammad Amin Nasir, M.Pd</h3>
+                        <p class="text-amber-500 font-bold mb-4 tracking-wide text-sm md:text-base">Pengembang Media Interaktif</p>
+                        
+                        <!-- School Badge -->
+                        <div class="bg-indigo-50 w-full py-3 px-4 rounded-xl flex items-center justify-center gap-3 border border-indigo-100 mt-2 hover:bg-indigo-100 transition-colors">
+                            <i class="fa-solid fa-school-flag text-indigo-900 text-xl"></i>
+                            <span class="text-indigo-900 font-bold text-sm">SMA Muhammadiyah 10 GKB Gresik</span>
+                        </div>
+                        
+                        <p class="text-xs md:text-sm text-slate-500 mt-6 leading-relaxed">
+                            Media e-learning ini dirancang khusus untuk memfasilitasi pemahaman peserta didik Fase F (SMA/SMK) pada materi Kaidah Pencacahan melalui pendekatan visual, kontekstual, dan simulasi interaktif.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+        
+        <!-- FOOTER -->
+        <footer class="bg-indigo-950 text-indigo-300 text-[10px] md:text-xs py-3 px-6 flex flex-col sm:flex-row justify-between items-center gap-2 border-t border-indigo-900">
+            <span>&copy; 2026 Media Pembelajaran Kreatif Matematika Fase F - Kurikulum Merdeka</span>
+            <span class="flex items-center gap-1"><i class="fa-solid fa-mouse-pointer text-amber-400"></i> Klik navigasi atas untuk berganti materi</span>
+        </footer>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Track Student understanding progress across 16 questions (8 Add, 8 Mul)
+        const totalQuestions = 16;
+        const studentProgress = {};
+
+        // MAIN TAB NAVIGATION SWITCHER
+        function switchTab(tabIndex) {
+            // Hide all primary tabs
+            for (let i = 1; i <= 9; i++) {
+                const tabEl = document.getElementById('tab' + i);
+                if (tabEl) {
+                    tabEl.classList.remove('active');
+                }
+                
+                // Reset tab button CSS styles
+                const btn = document.getElementById('tabBtn' + i);
+                if (btn) {
+                    btn.classList.remove('bg-amber-400', 'text-indigo-950', 'font-black', 'border-b-4', 'border-indigo-950');
+                    btn.classList.add('hover:bg-indigo-900', 'text-white');
+                }
+            }
+            
+            // Show target active tab with smooth transition
+            const activeTab = document.getElementById('tab' + tabIndex);
+            if (activeTab) {
+                activeTab.classList.add('active');
+            }
+            
+            // Apply active styles to clicked tab button
+            const activeBtn = document.getElementById('tabBtn' + tabIndex);
+            if (activeBtn) {
+                activeBtn.classList.remove('hover:bg-indigo-900', 'text-white');
+                activeBtn.classList.add('bg-amber-400', 'text-indigo-950', 'font-black', 'border-b-4', 'border-indigo-950');
+            }
+        }
+
+        // SUB-TAB NAVIGATION SWITCHER (Tab 5)
+        function switchSubTab(subId) {
+            // Hide all sub tab contents
+            document.getElementById('sub1').classList.add('hidden');
+            document.getElementById('sub2').classList.add('hidden');
+            
+            // Reset both button classes
+            document.getElementById('subBtn1').className = "sub-nav-btn px-6 py-4 font-semibold text-sm text-slate-500 hover:text-indigo-900 transition-colors";
+            document.getElementById('subBtn2').className = "sub-nav-btn px-6 py-4 font-semibold text-sm text-slate-500 hover:text-indigo-900 transition-colors";
+            
+            // Show selected content
+            const activeSub = document.getElementById(subId);
+            activeSub.classList.remove('hidden');
+            
+            // Adjust visual classes
+            if (subId === 'sub1') {
+                document.getElementById('subBtn1').className = "sub-nav-btn active-sub px-6 py-4 font-bold text-sm text-indigo-900 border-b-2 border-indigo-900 bg-white";
+            } else {
+                document.getElementById('subBtn2').className = "sub-nav-btn active-sub px-6 py-4 font-bold text-sm text-indigo-900 border-b-2 border-indigo-900 bg-white";
+            }
+        }
+
+        // SHOW/HIDE EXPLANATION ACCORDION
+        function toggleExplanation(explanationId) {
+            const container = document.getElementById(explanationId);
+            if (!container) return;
+
+            const button = container.previousElementSibling;
+            if (container.classList.contains('hidden')) {
+                container.classList.remove('hidden');
+                button.innerHTML = 'Sembunyikan Pembahasan <i class="fa-solid fa-chevron-up ml-1"></i>';
+            } else {
+                container.classList.add('hidden');
+                button.innerHTML = 'Tampilkan Pembahasan <i class="fa-solid fa-chevron-down ml-1"></i>';
+            }
+        }
+
+        // MARK SELF-ASSESSMENT PROGRESS 
+        function markQuestion(qKey, isUnderstood) {
+            const card = document.getElementById('qCard-' + qKey);
+            const statusLabel = document.getElementById('status-' + qKey);
+            
+            if (!card || !statusLabel) return;
+
+            if (isUnderstood) {
+                studentProgress[qKey] = true;
+                card.className = "bg-emerald-50 p-5 rounded-2xl shadow-sm border border-emerald-300 hover:shadow-md transition-shadow flex flex-col justify-between";
+                statusLabel.className = "text-xs font-bold text-emerald-700";
+                statusLabel.innerHTML = '<i class="fa-solid fa-circle-check"></i> Sudah Paham';
+            } else {
+                studentProgress[qKey] = false;
+                card.className = "bg-rose-50 p-5 rounded-2xl shadow-sm border border-rose-300 hover:shadow-md transition-shadow flex flex-col justify-between";
+                statusLabel.className = "text-xs font-bold text-rose-700";
+                statusLabel.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Belum Paham';
+            }
+
+            recalculateOverallProgress();
+        }
+
+        // RECALCULATE PROGRESS RATIO FOR HEAD-UP DISPLAY
+        function recalculateOverallProgress() {
+            const answeredKeys = Object.keys(studentProgress);
+            const understoodCount = answeredKeys.filter(key => studentProgress[key] === true).length;
+            
+            const progressPercent = Math.round((understoodCount / totalQuestions) * 100);
+            
+            const bar = document.getElementById('overall-progress-bar');
+            const txt = document.getElementById('overall-progress-text');
+
+            if (bar && txt) {
+                bar.style.width = progressPercent + "%";
+                txt.innerText = progressPercent + "%";
+                
+                // Switch colors dynamically
+                if (progressPercent < 40) {
+                    bar.className = "bg-amber-400 h-full transition-all duration-500";
+                    txt.className = "text-sm font-bold text-amber-400";
+                } else if (progressPercent < 80) {
+                    bar.className = "bg-blue-400 h-full transition-all duration-500";
+                    txt.className = "text-sm font-bold text-blue-400";
+                } else {
+                    bar.className = "bg-emerald-400 h-full transition-all duration-500";
+                    txt.className = "text-sm font-bold text-emerald-400";
+                }
+            }
+        }
+
+        // RESET ALL LEARNING PROGRESS
+        function resetProgress() {
+            // Confirm with simulated toast instead of standard alert (Avoid raw confirm box)
+            const keys = Object.keys(studentProgress);
+            keys.forEach(key => {
+                delete studentProgress[key];
+                
+                // Restore card original designs
+                const card = document.getElementById('qCard-' + key);
+                const statusLabel = document.getElementById('status-' + key);
+                if (card && statusLabel) {
+                    card.className = "bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow flex flex-col justify-between";
+                    statusLabel.className = "text-xs font-bold text-slate-400";
+                    statusLabel.innerHTML = '<i class="fa-solid fa-circle-question"></i> Belum Dinilai';
+                }
+            });
+
+            recalculateOverallProgress();
+        }
+
+        // UPDATE INTERACTIVE PLAYGROUND CALCULATIONS LIVE
+        function updatePlayground() {
+            const valA = parseInt(document.getElementById('val-a').value) || 0;
+            const valB = parseInt(document.getElementById('val-b').value) || 0;
+            const valC = parseInt(document.getElementById('val-c').value) || 0;
+
+            // Update range text indicators
+            document.getElementById('val-a-display').innerText = valA;
+            document.getElementById('val-b-display').innerText = valB;
+            document.getElementById('val-c-display').innerText = valC;
+
+            // Addition Rule math
+            const addResult = valA + valB + valC;
+            const addFormula = valC > 0 ? `${valA} + ${valB} + ${valC}` : `${valA} + ${valB}`;
+            document.getElementById('add-formula-text').innerText = addFormula;
+            document.getElementById('add-result-text').innerText = addResult + " Opsi Pilihan";
+
+            // Multiplication Rule math
+            const mulResult = valC > 0 ? (valA * valB * valC) : (valA * valB);
+            const mulFormula = valC > 0 ? `${valA} × ${valB} × ${valC}` : `${valA} × ${valB}`;
+            document.getElementById('mul-formula-text').innerText = mulFormula;
+            document.getElementById('mul-result-text').innerText = mulResult + " Kombinasi";
+
+            // Detailed dynamic summary text
+            let summary = `Jika Anda memiliki ${valA} pilihan tipe A, ${valB} pilihan tipe B, `;
+            if (valC > 0) {
+                summary += `dan ${valC} pilihan tipe C. `;
+            } else {
+                summary += `tanpa komponen elemen C. `;
+            }
+
+            summary += `<br><span class="text-amber-300 font-bold">Aturan Penjumlahan:</span> Anda hanya berhak memilih satu dari seluruh elemen tersebut secara bergantian, maka total pilihannya adalah <b>${addResult} cara</b>. `;
+            summary += `<br><span class="text-emerald-300 font-bold">Aturan Perkalian:</span> Apabila Anda memasangkan elemen A dengan elemen B `;
+            if (valC > 0) {
+                summary += `dan elemen C secara serentak, `;
+            } else {
+                summary += `secara berurutan, `;
+            }
+            summary += `maka terbentuk total <b>${mulResult} pasang kombinasi unik</b>.`;
+
+            document.getElementById('playground-summary').innerHTML = summary;
+        }
+
+        // WINDOW ONLOAD INITIALIZATION
+        window.onload = function() {
+            switchTab(1); // Default to tab 1
+            updatePlayground(); // Setup initial calculations on tab 8
+        };
+
+        // START APP FROM SPLASH SCREEN
+        function startApp() {
+            const splash = document.getElementById('splash-screen');
+            const splashContent = document.getElementById('splash-content');
+            
+            // Animate out
+            splashContent.classList.remove('scale-100', 'opacity-100');
+            splashContent.classList.add('scale-110', 'opacity-0');
+            splash.classList.remove('opacity-100');
+            splash.classList.add('opacity-0', 'pointer-events-none');
+            
+            // Remove from DOM after animation completes
+            setTimeout(() => {
+                splash.style.display = 'none';
+            }, 700);
+        }
+    </script>
+</body>
+</html>
